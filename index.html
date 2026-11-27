@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashad Studio | AI Video Creator</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#090d18;
+ color:#fff;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:22px 7%;
+ border-bottom:1px solid #252b3b;
+}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+header a{color:#cbd5e1;text-decoration:none}
+.hero{
+ text-align:center;
+ padding:75px 20px 40px;
+}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 18px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aab4c8;line-height:1.8}
+.container{
+ max-width:850px;
+ margin:30px auto;
+ padding:25px;
+}
+.panel{
+ background:#141b2b;
+ border:1px solid #30394d;
+ border-radius:18px;
+ padding:28px;
+}
+.tabs{
+ display:flex;
+ gap:12px;
+ margin-bottom:25px;
+}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ padding:13px 20px;
+ font-weight:bold;
+}
+.tab{
+ flex:1;
+ background:#252e42;
+ color:#fff;
+}
+.tab.active{background:#7654db}
+label{display:block;margin:18px 0 9px}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #39445c;
+ background:#0c1322;
+ color:white;
+}
+textarea{min-height:130px;resize:vertical}
+.upload{
+ border:2px dashed #6654a7;
+ border-radius:12px;
+ padding:30px 15px;
+ text-align:center;
+ color:#c4b5fd;
+}
+.main-btn{
+ width:100%;
+ margin-top:22px;
+ background:#8059e8;
+ color:white;
+ font-size:16px;
+}
+.note{
+ color:#93a0b8;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:18px;
+}
+footer{
+ text-align:center;
+ padding:35px;
+ color:#8490a6;
+ font-size:13px;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Rashad <span>Studio</span></div>
+ <a href="#creator">AI Video Creator</a>
+</header>
+
+<section class="hero">
+ <h1>Create Videos with <span>AI</span></h1>
+ <p>
+ আপনার গল্প বা ভিডিও দিন।
+ আমাদের লক্ষ্য হলো AI দিয়ে সিনেমাটিক ভিডিও তৈরি করা।
+ </p>
+</section>
+
+<main class="container" id="creator">
+ <div class="panel">
+
+  <h2>ভিডিও তৈরি শুরু করুন</h2>
+
+  <div class="tabs">
+   <button class="tab active" id="videoTab" onclick="showMode('video')">
+    Video to Video
+   </button>
+   <button class="tab" id="scriptTab" onclick="showMode('script')">
+    Script to Video
+   </button>
+  </div>
+
+  <div id="videoMode">
+   <label>আপনার ভিডিও আপলোড করুন</label>
+   <div class="upload">
+    <p>ভিডিও নির্বাচন করুন</p>
+    <input type="file" id="videoFile" accept="video/*">
+   </div>
+  </div>
+
+  <div id="scriptMode" class="hidden">
+   <label>আপনার গল্প বা স্ক্রিপ্ট লিখুন</label>
+   <textarea id="story" placeholder="এখানে আপনার গল্প বা স্ক্রিপ্ট লিখুন..."></textarea>
+  </div>
+
+  <label>ভিডিওর ভাষা</label>
+  <select id="language">
+   <option>বাংলা</option>
+   <option>English</option>
+   <option>Arabic</option>
+   <option>Hindi</option>
+  </select>
+
+  <label>ভিডিওর মান</label>
+  <select id="quality">
+   <option>1080p</option>
+   <option>720p</option>
+  </select>
+
+  <label>ভিডিওর দৈর্ঘ্য</label>
+  <select id="duration">
+   <option>১ মিনিট</option>
+   <option>৫ মিনিট</option>
+   <option>১০ মিনিট</option>
+  </select>
+
+  <button class="main-btn" onclick="startCreation()">
+   Create My AI Video
+  </button>
+
+  <p class="note" id="message">
+   এটি প্রাথমিক ওয়েবসাইট ইন্টারফেস। AI ভিডিও জেনারেশন,
+   ভয়েস ও অডিও তৈরির সার্ভার এখনো সংযুক্ত করা হয়নি।
+  </p>
+
+ </div>
+</main>
+
+<footer>
+ © 2026 Rashad Studio. All Rights Reserved.
+</footer>
+
+<script>
+let currentMode = "video";
+
+function showMode(mode){
+ currentMode = mode;
+
+ document.getElementById("videoMode").classList.toggle("hidden",mode!=="video");
+ document.getElementById("scriptMode").classList.toggle("hidden",mode!=="script");
+
+ document.getElementById("videoTab").classList.toggle("active",mode==="video");
+ document.getElementById("scriptTab").classList.toggle("active",mode==="script");
+}
+
+function startCreation(){
+ const message = document.getElementById("message");
+
+ if(currentMode==="video" && !document.getElementById("videoFile").files.length){
+  message.textContent="প্রথমে একটি ভিডিও নির্বাচন করুন।";
+  return;
+ }
+
+ if(currentMode==="script" && !document.getElementById("story").value.trim()){
+  message.textContent="প্রথমে আপনার গল্প বা স্ক্রিপ্ট লিখুন।";
+  return;
+ }
+
+ message.textContent="আপনার ইনপুট প্রস্তুত। AI ভিডিও জেনারেশন সার্ভার এখনো সংযুক্ত করা হয়নি।";
+}
+</script>
+
+</body>
+</html>
